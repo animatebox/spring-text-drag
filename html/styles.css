@@ -1,0 +1,56 @@
+/**
+ * AnimateBox.dev — Spring Text Drag
+ * https://animatebox.dev
+ *
+ * Elastic letter drag. Theme via --ab-std-* variables.
+ * Default visual system: DM Sans, near-black / white, solid backgrounds.
+ */
+
+.ab-spring-text-drag {
+  --ab-std-color: #f3f1ec;
+  --ab-std-font: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --ab-std-size: clamp(2.8rem, 9vw, 5.5rem);
+  --ab-std-weight: 700;
+  --ab-std-tracking: -0.04em;
+  --ab-std-leading: 1.15em;
+  --ab-std-align: center;
+
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  color: var(--ab-std-color);
+  font-family: var(--ab-std-font);
+  font-size: var(--ab-std-size);
+  font-weight: var(--ab-std-weight);
+  line-height: var(--ab-std-leading);
+  letter-spacing: var(--ab-std-tracking);
+  text-align: var(--ab-std-align);
+  white-space: pre-wrap;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ab-spring-text-drag__char {
+  display: inline-block;
+  color: inherit;
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+  white-space: pre;
+}
+
+.ab-spring-text-drag__char:active,
+.ab-spring-text-drag[data-dragging="true"] .ab-spring-text-drag__char {
+  cursor: grabbing;
+}
+
+.ab-spring-text-drag__break {
+  white-space: pre;
+}
+
+.ab-spring-text-drag[data-reduced="true"] .ab-spring-text-drag__char {
+  cursor: default;
+  transform: none !important;
+}

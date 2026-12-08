@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spring Text Drag</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      :root {
+        --page-bg: #0b0b0c;
+        --page-fg: #f3f1ec;
+        --page-muted: rgba(243, 241, 236, 0.55);
+        --page-line: rgba(243, 241, 236, 0.1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: dark;
+        scroll-behavior: smooth;
+        scrollbar-width: thin;
+        scrollbar-color: #3f3f46 transparent;
+      }
+
+      html::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+
+      html::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      html::-webkit-scrollbar-thumb {
+        background-color: #3f3f46;
+        border-radius: 999px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+      }
+
+      html::-webkit-scrollbar-thumb:hover {
+        background-color: #52525b;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100%;
+        color: var(--page-fg);
+        background: var(--page-bg);
+        font-family: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .hint {
+        position: fixed;
+        top: 1.25rem;
+        right: 1.25rem;
+        z-index: 10;
+        margin: 0;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--page-muted);
+        pointer-events: none;
+      }
+
+      .stage {
+        width: min(920px, calc(100% - 3rem));
+        margin: 0 auto;
+        padding: 12vh 0 18vh;
+      }
+
+      .block {
+        min-height: 70vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 1.1rem;
+        padding: 3rem 0;
+        border-bottom: 1px solid var(--page-line);
+      }
+
+      .block:last-child {
+        border-bottom: 0;
+      }
+
+      .kicker {
+        margin: 0;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(243, 241, 236, 0.7);
+      }
+
+      .note {
+        margin: 0;
+        max-width: 38ch;
+        font-size: 0.95rem;
+        line-height: 1.55;
+        color: var(--page-muted);
+      }
+
+      .ab-spring-text-drag {
+        --ab-std-color: var(--page-fg);
+        --ab-std-size: clamp(2.6rem, 8vw, 5.25rem);
+        --ab-std-weight: 800;
+      }
+
+      .ab-spring-text-drag--soft {
+        --ab-std-size: clamp(2.2rem, 6vw, 3.8rem);
+        --ab-std-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="hint">Drag a letter</p>
+
+    <div class="stage">
+      <section class="block">
+        <p class="kicker">01 — Elastic</p>
+        <h1 class="ab-spring-text-drag" id="line-1">SPRING TEXT</h1>
+        <p class="note">
+          Grab any glyph and pull. Neighbors stretch along the same line with a
+          spring falloff, then bounce home when you let go.
+        </p>
+      </section>
+
+      <section class="block">
+        <p class="kicker">02 — Soft follow</p>
+        <h2 class="ab-spring-text-drag ab-spring-text-drag--soft" id="line-2">
+          PULL ME APART
+        </h2>
+        <p class="note">
+          Lower follow strength — distant letters barely move. Useful when you
+          want a local tug instead of a full-line rubber band.
+        </p>
+      </section>
+
+      <section class="block">
+        <p class="kicker">03 — Tight chain</p>
+        <h2 class="ab-spring-text-drag ab-spring-text-drag--soft" id="line-3">
+          STRETCHY TYPE
+        </h2>
+        <p class="note">
+          Higher follow — the whole word rides with the dragged letter. Release
+          for a bouncier settle.
+        </p>
+      </section>
+
+      <section class="block">
+        <p class="kicker">04 — Two lines</p>
+        <h2 class="ab-spring-text-drag ab-spring-text-drag--soft" id="line-4">
+          DRAG ONE
+LINE ONLY
+        </h2>
+        <p class="note">
+          Newlines break the chain. Dragging on the first line leaves the second
+          line still — each row is its own elastic path.
+        </p>
+      </section>
+    </div>
+
+    <script src="./spring-text-drag.js"></script>
+    <script>
+      const instances = [
+        createSpringTextDrag("#line-1", { follow: 10 }),
+        createSpringTextDrag("#line-2", { follow: 4 }),
+        createSpringTextDrag("#line-3", { follow: 16 }),
+        createSpringTextDrag("#line-4", {
+          follow: 12,
+          text: "DRAG ONE\nLINE ONLY",
+        }),
+      ];
+
+      window.addEventListener("beforeunload", () => {
+        instances.forEach((i) => i.destroy());
+      });
+    </script>
+  </body>
+</html>
